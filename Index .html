@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мой магазин — доставка продуктов</title>
+<meta name="claude:search" content="Интернет-магазин продуктов и товаров для дома с доставкой. Каталог по категориям, поиск, корзина и оформление заказа по телефону и адресу без регистрации. Светлый сине-белый дизайн, похож на онлайн-супермаркеты и сервисы доставки продуктов.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mute:#5f6b85;--line:#e1e6f2;--brand:#2346c9;--brand-ink:#fff;--accent:#ffb703;--ok:#1e8e5a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1424;--card:#192038;--ink:#eef1fa;--mute:#9aa6c4;--line:#2a3354;--brand:#6f8cff;--brand-ink:#0b1020;--accent:#ffc533;--ok:#4cd197}}
+:root[data-theme="dark"]{--bg:#0f1424;--card:#192038;--ink:#eef1fa;--mute:#9aa6c4;--line:#2a3354;--brand:#6f8cff;--brand-ink:#0b1020;--accent:#ffc533;--ok:#4cd197}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:radial-gradient(900px 520px at 92% -8%,color-mix(in srgb,var(--brand) 24%,transparent),transparent),radial-gradient(700px 520px at -8% 45%,color-mix(in srgb,var(--accent) 20%,transparent),transparent),radial-gradient(800px 500px at 100% 100%,color-mix(in srgb,var(--brand) 14%,transparent),transparent),var(--bg);background-attachment:fixed;color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.logo{font-weight:800;font-size:1.25rem;color:var(--brand);white-space:nowrap;text-decoration:none}
+.search{flex:1;min-width:0}
+.search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.tel{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap}
+.cartbtn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.hero{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.25),transparent 40%),radial-gradient(circle at 8% 115%,rgba(255,183,3,.4),transparent 45%),linear-gradient(135deg,#2346c9,#122a78);position:relative;overflow:hidden;color:#fff;border-radius:20px;}.hero>*{position:relative;z-index:1}.hero::after{content:"🥖 🧀 🍎 🥛";position:absolute;right:18px;bottom:-8px;font-size:4.2rem;opacity:.22;letter-spacing:10px;white-space:nowrap;pointer-events:none;padding:32px 28px;display:grid;gap:10px}
+.hero h1{margin:0;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.1;font-weight:800}
+.hero p{margin:0;max-width:52ch;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px;font-weight:600}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-top:8px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.pic{font-size:3.4rem;text-align:center;border-radius:12px;padding:16px 0;background:linear-gradient(135deg,hsl(var(--h) 85% 92%),hsl(var(--h) 80% 80%));text-shadow:0 6px 10px rgba(0,0,0,.22);transition:transform .2s}.p:hover .pic{transform:scale(1.05)}.pic svg{display:block;margin:0 auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}
+.p h3{margin:0;font-size:.98rem;line-height:1.25;flex:1}
+.p small{color:var(--mute)}
+.price{font-weight:800;font-size:1.1rem}
+.add,.qty button{border:0;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:700;padding:9px;cursor:pointer}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qty button{width:38px}
+.qty span{font-weight:800}
+.add,.qty button,.cartbtn,.send,.chip,#done a,#done button{transition:box-shadow .2s,filter .2s,transform .15s}
+.add:hover,.qty button:hover,.cartbtn:hover,.send:hover,.chip:hover,#done a:hover,#done button:hover{filter:brightness(1.1);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent),0 0 20px color-mix(in srgb,var(--brand) 70%,transparent)}
+.send:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent),0 0 20px color-mix(in srgb,var(--ok) 70%,transparent)}
+.p{transition:box-shadow .2s,transform .2s}.p:hover{transform:translateY(-3px);box-shadow:0 10px 28px color-mix(in srgb,var(--brand) 25%,transparent)}
+.empty{color:var(--mute);padding:28px 0;text-align:center}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:32px 0}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how b{display:block;margin-bottom:4px}
+footer{max-width:1180px;margin:0 auto;padding:8px 16px 40px;color:var(--mute);font-size:.92rem}
+#shade{position:fixed;inset:0;background:rgba(10,14,30,.5);z-index:40;display:none}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+body.open #drawer{transform:none}body.open #shade{display:block}
+@media (prefers-reduced-motion:reduce){#drawer{transition:none}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.2rem}
+.x{background:none;border:0;font-size:1.6rem;cursor:pointer}
+#lines{flex:1;overflow:auto;padding:8px 16px}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .t{flex:1}.line .t small{display:block;color:var(--mute)}
+form{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:8px}
+form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem}
+.send{background:var(--ok);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
+.err{color:#d6336c;font-size:.9rem;min-height:1.2em}
+#done{padding:24px 16px;display:none;gap:12px}
+#done h3{margin:0}
+#done a,#done button{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:700;text-decoration:none;border:0;cursor:pointer}
+@media (max-width:640px){.tel{display:none}.hero{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#">Мой магазин</a>
+<div class="search"><input id="q" type="search" placeholder="Найти товар" aria-label="Поиск по товарам"></div>
+<a class="tel" href="tel:+992000000000">+992 00 000 00 00</a>
+<button class="cartbtn" id="open">Корзина <span id="cnt">0</span></button>
+</div></header>
+<main>
+<section class="hero">
+<h1>Продукты с доставкой до двери</h1>
+<p>Выберите товары, оставьте телефон и адрес. Менеджер перезвонит и подтвердит заказ.</p>
+<div class="facts"><span id="total-items"></span><span>Заказ без регистрации</span><span>Оплата при получении</span></div>
+</section>
+<nav class="cats" id="cats" aria-label="Категории"></nav>
+<section><div class="grid" id="grid"></div><div class="empty" id="none" hidden>Ничего не найдено. Попробуйте другое название или выберите «Все».</div></section>
+<section class="how">
+<div><b>Выберите товары</b>Категории и поиск по названию, цена указана на карточке.</div>
+<div><b>Оформите заказ</b>Нужны только телефон и адрес доставки.</div>
+<div><b>Подтвердите по звонку</b>Менеджер свяжется с вами и уточнит время доставки.</div>
+</section>
+</main>
+<footer>Адрес: ваш город, ваша улица · Телефон: +992 00 000 00 00 · © Мой магазин</footer>
+
+<div id="shade"></div>
+<aside id="drawer" aria-label="Корзина">
+<div class="dh"><h2>Ваш заказ</h2><button class="x" id="close" aria-label="Закрыть корзину">×</button></div>
+<div id="lines"></div>
+<div id="done"><h3>Заказ принят</h3><p id="donetxt"></p><a id="wa" target="_blank" rel="noopener">Отправить заказ в WhatsApp</a><button id="again">Продолжить покупки</button></div>
+<form id="f" novalidate>
+<div class="total"><span>Итого</span><span id="sum">0 TJS</span></div>
+<input id="name" placeholder="Имя (необязательно)" autocomplete="name">
+<input id="phone" type="tel" placeholder="Телефон" autocomplete="tel" required>
+<textarea id="addr" rows="2" placeholder="Адрес доставки" required></textarea>
+<div class="err" id="err" role="alert"></div>
+<button class="send" type="submit">Оформить заказ</button>
+</form>
+</aside>
+
+<script>
+// Настройки магазина: замените номер WhatsApp (без плюса) и валюту
+var WA_PHONE="992000000000", CUR="TJS";
+var CATS=["Молочные продукты","Овощи и фрукты","Бакалея","Напитки","Сладости","Колбасные изделия","Бытовая химия","Косметика"];
+var P=[
+[1,0,"Молоко 1 л","🥛",14],[2,0,"Йогурт натуральный 400 г","🥣",12],[3,0,"Сыр твёрдый 200 г","🧀",38],[4,0,"Масло сливочное 500 г","🧈",22],
+[5,1,"Яблоки, 1 кг","🍎",12],[6,1,"Бананы, 1 кг","🍌",18],[7,1,"Помидоры, 1 кг","🍅",16],[8,1,"Картофель, 1 кг","🥔",6],
+[9,2,"Рис 1 кг","🍚",15],[10,2,"Макароны 400 г","🍝",8],[11,2,"Яйца, 10 шт.","🥚",24],[12,2,"Масло подсолнечное 1 л","🌻",20],
+[13,3,"Чай чёрный 100 пакетиков","🍵",28],[14,3,"Сок яблочный 1 л","🧃",14],[15,3,"Вода 1,5 л","💧",4],[16,3,"Кофе растворимый 100 г","☕",45],
+[17,4,"Шоколад молочный 70 г","🍫",14],[18,4,"Печенье 300 г","🍪",11],[19,4,"Мороженое пломбир","🍨",9],[20,4,"Конфеты ассорти 500 г","🍬",32],
+[21,5,"Колбаса сервелат","🥓",35],[22,5,"Ветчина","🍖",58],[23,5,"Сосиски 500 г","🌭",26],[30,5,"Бекон нарезка 200 г","🥓",42],
+[24,6,"Порошок стиральный 3 кг","🧺",55],[25,6,"Средство для посуды 500 мл","🧽",12],[26,6,"Кондиционер для белья 1 л","🫧",18],
+[27,7,"Шампунь 350 мл","🧴",15],[28,7,"Крем для рук","🤲",30],[29,7,"Мыло 90 г","🧼",3]
+].map(function(a){return{id:a[0],c:a[1],n:a[2],e:a[3],p:a[4]}});
+
+var ICON={
+milk:`<path d='M20 20l6-9h12l6 9v34H20z' fill='#fff'/><path d='M20 20h24'/><rect x='20' y='30' width='24' height='14' fill='#4f7cff'/><circle cx='32' cy='37' r='4' fill='#fff'/>`,
+yogurt:`<path d='M18 22h28l-4 32H22z' fill='#fff'/><rect x='20' y='14' width='24' height='8' rx='2' fill='#ff8fa3'/><path d='M24 36h16'/>`,
+cheese:`<path d='M8 40l24-22 24 14v16H8z' fill='#ffc533'/><circle cx='24' cy='46' r='3' fill='#fff'/><circle cx='40' cy='42' r='4' fill='#fff'/><circle cx='32' cy='31' r='2.5' fill='#fff'/>`,
+butter:`<path d='M10 34l22-10 22 10v14l-22 8-22-8z' fill='#ffe08a'/><path d='M10 34l22 10 22-10M32 44v12'/>`,
+apple:`<path d='M32 22c-8-6-20-2-18 12 2 12 10 22 18 18 8 4 16-6 18-18 2-14-10-18-18-12z' fill='#ef476f'/><path d='M32 22c0-6 2-10 6-12'/><path d='M36 15c4-4 9-3 9-3s-2 7-9 4z' fill='#4cc38a'/>`,
+banana:`<path d='M12 18c2 22 16 34 40 26-2 6-10 12-22 10C16 52 6 36 8 16z' fill='#ffd23f'/><path d='M12 18l-2-6'/>`,
+tomato:`<circle cx='32' cy='36' r='18' fill='#ff5c5c'/><path d='M20 21l12 7 12-7-5 9H25z' fill='#4cc38a'/>`,
+potato:`<path d='M10 36c0-12 14-18 28-14 14 4 16 18 8 26-8 8-36 6-36-12z' fill='#d9a066'/><circle cx='26' cy='34' r='1.5'/><circle cx='38' cy='42' r='1.5'/><circle cx='36' cy='29' r='1.5'/>`,
+rice:`<path d='M16 16h32l4 38H12z' fill='#fff'/><path d='M16 16c4 4 28 4 32 0'/><circle cx='32' cy='36' r='9' fill='#ffe08a'/>`,
+pasta:`<path d='M10 46C10 30 20 20 34 20' stroke='#1b2a5c' stroke-width='14'/><path d='M10 46C10 30 20 20 34 20' stroke='#ffc533' stroke-width='9'/><path d='M30 54C30 44 38 36 52 36' stroke='#1b2a5c' stroke-width='14'/><path d='M30 54C30 44 38 36 52 36' stroke='#ffc533' stroke-width='9'/>`,
+egg:`<path d='M32 8c10 0 17 16 17 29a17 17 0 01-34 0C15 24 22 8 32 8z' fill='#fff4dc'/><path d='M24 40a8 8 0 006 7'/>`,
+oil:`<path d='M26 8h12v12l6 8v26H20V28l6-8z' fill='#ffd23f'/><path d='M20 38h24'/>`,
+tea:`<rect x='14' y='14' width='36' height='42' rx='3' fill='#2a9d8f'/><circle cx='32' cy='34' r='10' fill='#fff'/><path d='M27 34h10'/>`,
+juice:`<path d='M20 20h24l-2 34H22z' fill='#ffa94d'/><path d='M36 20V8h8'/><circle cx='32' cy='38' r='6' fill='#fff'/>`,
+water:`<path d='M28 8h8v8l6 8v30H22V24l6-8z' fill='#cfe8ff'/><path d='M22 36h20'/>`,
+coffee:`<rect x='18' y='10' width='28' height='9' rx='2' fill='#1b2a5c'/><rect x='16' y='19' width='32' height='36' rx='4' fill='#8b5a2b'/><rect x='22' y='30' width='20' height='13' fill='#fff'/>`,
+choc:`<rect x='12' y='14' width='40' height='36' rx='4' fill='#7b4a2b'/><path d='M12 26h40M12 38h40M26 14v36M40 14v36'/>`,
+cookie:`<circle cx='32' cy='32' r='20' fill='#e5b36a'/><circle cx='24' cy='26' r='3' fill='#5a3418'/><circle cx='39' cy='30' r='3' fill='#5a3418'/><circle cx='30' cy='42' r='3' fill='#5a3418'/>`,
+icecream:`<path d='M20 30l12 26 12-26z' fill='#e5b36a'/><path d='M17 30a15 15 0 0130 0z' fill='#ff8fa3'/><circle cx='32' cy='12' r='3' fill='#ef476f'/>`,
+candy:`<circle cx='32' cy='32' r='11' fill='#ef476f'/><path d='M21 32L8 24v16zM43 32l13-8v16z' fill='#ffd23f'/>`,
+sausage:`<rect x='6' y='24' width='52' height='18' rx='9' fill='#e76f51' transform='rotate(-20 32 33)'/><path d='M22 38l-2-6M34 34l-2-6M44 30l-2-6'/>`,
+ham:`<path d='M10 32c0-12 12-18 24-14s20 10 20 18-10 12-22 10S10 44 10 32z' fill='#ff9aa2'/><circle cx='42' cy='36' r='5' fill='#fff'/>`,
+bacon:`<path d='M6 18c8-6 12 6 24 0s16 6 28 0v12c-8 6-12-6-24 0s-16-6-28 0z' fill='#ff8a80'/><path d='M6 24c8-6 12 6 24 0s16 6 28 0' stroke='#fff'/><path d='M6 38c8-6 12 6 24 0s16 6 28 0v12c-8 6-12-6-24 0s-16-6-28 0z' fill='#ff8a80'/><path d='M6 44c8-6 12 6 24 0s16 6 28 0' stroke='#fff'/>`,
+detergent:`<rect x='14' y='14' width='36' height='42' rx='4' fill='#4f7cff'/><circle cx='32' cy='35' r='10' fill='#fff'/><path d='M26 35h12'/>`,
+dish:`<path d='M28 8h8v6h4l4 10v30H20V24l4-10h4z' fill='#4cc38a'/><circle cx='32' cy='40' r='6' fill='#fff'/>`,
+cond:`<path d='M26 8h12v10l8 8v28H18V26l8-8z' fill='#c77dff'/><circle cx='32' cy='40' r='6' fill='#fff'/>`,
+shampoo:`<rect x='20' y='22' width='24' height='34' rx='6' fill='#7bdff2'/><rect x='26' y='10' width='12' height='12' rx='2' fill='#1b2a5c'/><path d='M20 38h24'/>`,
+cream:`<path d='M20 26h24v30H20z' fill='#ffc8dd'/><rect x='18' y='14' width='28' height='12' rx='3' fill='#ff8fa3'/>`,
+soap:`<rect x='10' y='26' width='40' height='22' rx='8' fill='#a0e7e5'/><circle cx='46' cy='16' r='4'/><circle cx='54' cy='9' r='3'/>`
+};
+var MAP={1:'milk',2:'yogurt',3:'cheese',4:'butter',5:'apple',6:'banana',7:'tomato',8:'potato',9:'rice',10:'pasta',11:'egg',12:'oil',13:'tea',14:'juice',15:'water',16:'coffee',17:'choc',18:'cookie',19:'icecream',20:'candy',21:'sausage',22:'ham',23:'sausage',24:'detergent',25:'dish',26:'cond',27:'shampoo',28:'cream',29:'soap',30:'bacon'};
+function ic(id,s){return `<svg viewBox='0 0 64 64' width='${s}' height='${s}' fill='none' stroke='#1b2a5c' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'>${ICON[MAP[id]]||''}</svg>`}
+var cart={},cat=-1,query="";
+try{cart=JSON.parse(localStorage.getItem("cart")||"{}")||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function byId(id){return P.filter(function(p){return p.id==id})[0]}
+
+function renderCats(){
+  var h='<button class="chip" aria-pressed="'+(cat<0)+'" data-c="-1">Все</button>';
+  CATS.forEach(function(n,i){h+='<button class="chip" aria-pressed="'+(cat===i)+'" data-c="'+i+'">'+esc(n)+'</button>'});
+  $("cats").innerHTML=h;
+}
+function ctl(id){
+  var q=cart[id]||0;
+  return q?'<div class="qty"><button data-d="-1" data-id="'+id+'" aria-label="Убрать один">−</button><span>'+q+'</span><button data-d="1" data-id="'+id+'" aria-label="Добавить ещё">+</button></div>'
+          :'<button class="add" data-d="1" data-id="'+id+'">В корзину</button>';
+}
+function renderGrid(){
+  var list=P.filter(function(p){return(cat<0||p.c===cat)&&p.n.toLowerCase().indexOf(query)>-1});
+  $("grid").innerHTML=list.map(function(p){
+    return '<article class="p"><div class="pic" style="--h:'+(p.c*45+200)+'" aria-hidden="true">'+ic(p.id,84)+'</div><h3>'+esc(p.n)+'</h3><small>'+esc(CATS[p.c])+'</small><div class="price">'+p.p+' '+CUR+'</div>'+ctl(p.id)+'</article>'
+  }).join("");
+  $("none").hidden=list.length>0;
+}
+function renderCart(){
+  var ids=Object.keys(cart).filter(function(k){return cart[k]>0&&byId(k)}),n=0,s=0;
+  $("lines").innerHTML=ids.length?ids.map(function(k){
+    var p=byId(k),q=cart[k];n+=q;s+=q*p.p;
+    return '<div class="line"><span style="width:40px;height:40px;display:block" aria-hidden="true">'+ic(p.id,40)+'</span><div class="t">'+esc(p.n)+'<small>'+p.p+' '+CUR+' × '+q+'</small></div><div class="qty" style="min-width:110px"><button data-d="-1" data-id="'+k+'" aria-label="Убрать один">−</button><span>'+q+'</span><button data-d="1" data-id="'+k+'" aria-label="Добавить ещё">+</button></div></div>'
+  }).join(""):'<div class="empty">Корзина пуста. Добавьте товары из каталога.</div>';
+  $("cnt").textContent=n;$("sum").textContent=s+" "+CUR;
+  $("f").style.display=ids.length?"grid":"none";
+  return{n:n,s:s,ids:ids};
+}
+function change(id,d){
+  cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];
+  save();renderGrid();renderCart();
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-d]");if(t){change(t.dataset.id,+t.dataset.d);return}
+  var c=e.target.closest("[data-c]");if(c){cat=+c.dataset.c;renderCats();renderGrid()}
+});
+$("q").addEventListener("input",function(){query=this.value.trim().toLowerCase();renderGrid()});
+function openCart(o){document.body.classList.toggle("open",o)}
+$("open").onclick=function(){openCart(true)};
+$("close").onclick=$("shade").onclick=function(){openCart(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openCart(false)});
+$("again").onclick=function(){$("done").style.display="none";openCart(false);renderCart()};
+
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var ph=$("phone").value.trim(),ad=$("addr").value.trim(),nm=$("name").value.trim();
+  if(ph.replace(/\D/g,"").length<7){$("err").textContent="Введите номер телефона, чтобы мы могли перезвонить.";return}
+  if(ad.length<5){$("err").textContent="Укажите адрес доставки.";return}
+  $("err").textContent="";
+  var r=renderCart(),lines=r.ids.map(function(k){var p=byId(k);return"• "+p.n+" — "+cart[k]+" × "+p.p+" "+CUR});
+  var msg="Новый заказ\n"+lines.join("\n")+"\nИтого: "+r.s+" "+CUR+"\nИмя: "+(nm||"не указано")+"\nТелефон: "+ph+"\nАдрес: "+ad;
+  $("wa").href="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg);
+  $("donetxt").textContent="Сумма заказа: "+r.s+" "+CUR+". Отправьте заказ в WhatsApp, и менеджер перезвонит вам на номер "+ph+".";
+  cart={};save();renderGrid();renderCart();
+  $("lines").innerHTML="";$("f").style.display="none";$("done").style.display="grid";
+});
+
+$("total-items").textContent=P.length+" товаров в каталоге";
+renderCats();renderGrid();renderCart();
+</script>
+</body>
+</html>
